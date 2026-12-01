@@ -13,94 +13,138 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 32);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <>
-      <header 
+      <header
         id="app-header"
-        className="fixed top-0 left-0 right-0 z-40 px-6 md:px-10 py-5 flex items-center justify-between transition-all duration-300"
-        style={{
-          backdropFilter: isScrolled ? 'blur(12px)' : 'blur(4px)',
-          background: isScrolled ? 'rgba(243, 236, 225, 0.85)' : 'rgba(243, 236, 225, 0.4)',
-          borderBottom: isScrolled ? '1px solid rgba(26, 23, 20, 0.08)' : '1px solid transparent'
-        }}
+        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
+          isScrolled
+            ? 'bg-noir/95 border-b hairline'
+            : 'bg-transparent border-b border-transparent'
+        }`}
       >
-        <a href="#top" className="flex items-center gap-3 group" id="nav-logo">
-          <div className="w-9 h-9 rounded-full border border-ink flex items-center justify-center overflow-hidden transition-transform duration-500 group-hover:rotate-12 bg-paper-dark">
-            <span className="serif text-lg italic text-rust font-medium">m</span>
-          </div>
-        </a>
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between gap-8">
+          {/* Zone 1: Single text element wordmark */}
+          <a
+            href="#top-anchor"
+            className="serif text-xl md:text-2xl font-medium tracking-tight text-ivory whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
+            id="nav-logo"
+          >
+            {PERSONAL_DETAILS.name}
+          </a>
 
-        <nav className="hidden md:flex items-center gap-9 text-sm" id="desktop-nav">
-          <a href="#work" className="nav-link text-ink/80 hover:text-ink transition-colors"><span className="dot"></span>Work</a>
-          <a href="#about" className="nav-link text-ink/80 hover:text-ink transition-colors"><span className="dot"></span>About</a>
-          <a 
-            href={PERSONAL_DETAILS.resume} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="nav-link text-rust hover:text-ink transition-colors font-medium flex items-center gap-1"
+          {/* Zone 2: 4 concise single-line navigation links */}
+          <nav
+            className="hidden md:flex items-center gap-8 text-sm text-stone"
+            id="desktop-nav"
+            aria-label="Primary Navigation"
+          >
+            <a
+              href="#work"
+              className="link-underline hover:text-ivory transition-colors whitespace-nowrap shrink-0"
+            >
+              Work
+            </a>
+            <a
+              href="#experience"
+              className="link-underline hover:text-ivory transition-colors whitespace-nowrap shrink-0"
+            >
+              Experience
+            </a>
+            <a
+              href="#credentials"
+              className="link-underline hover:text-ivory transition-colors whitespace-nowrap shrink-0"
+            >
+              Credentials
+            </a>
+            <a
+              href={PERSONAL_DETAILS.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline text-champagne hover:text-ivory transition-colors whitespace-nowrap shrink-0"
+            >
+              Resume
+            </a>
+          </nav>
+
+          {/* Zone 3: 1 primary action */}
+          <div className="hidden md:flex items-center shrink-0">
+            <a
+              href="#contact"
+              id="nav-contact-cta"
+              className="px-4 py-2 text-xs font-semibold text-noir bg-ivory hover:bg-champagne rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+            >
+              Contact
+            </a>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            id="mobile-menu-toggle"
+            className="md:hidden flex items-center justify-center w-11 h-11 text-ivory hover:text-champagne transition-colors"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Navigation Drawer */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 z-30 bg-noir flex flex-col justify-center px-8 transition-transform duration-300 md:hidden ${
+          mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <nav className="flex flex-col gap-6 serif text-4xl font-light">
+          <a
+            href="#work"
+            className="py-2 text-ivory hover:text-champagne transition-colors"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Work
+          </a>
+          <a
+            href="#experience"
+            className="py-2 text-ivory hover:text-champagne transition-colors"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Experience
+          </a>
+          <a
+            href="#credentials"
+            className="py-2 text-ivory hover:text-champagne transition-colors"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Credentials
+          </a>
+          <a
+            href={PERSONAL_DETAILS.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-2 text-champagne hover:text-ivory transition-colors"
+            onClick={() => setMobileMenuOpen(false)}
           >
             Resume
           </a>
+          <a
+            href="#contact"
+            className="mt-4 inline-flex items-center justify-center px-6 py-3 text-base font-sans font-semibold bg-ivory text-noir hover:bg-champagne rounded-lg"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Contact
+          </a>
         </nav>
-
-        <a href="#contact" className="hidden md:inline-flex items-center gap-2.5 text-sm group" id="nav-status">
-          <span className="link-underline text-ink/90 font-medium">Available for Collaboration</span>
-          <span 
-            className="w-2 h-2 rounded-full bg-moss" 
-            style={{
-              boxShadow: '0 0 0 3px rgba(61,74,42,0.18)',
-              animation: 'pulse 2.4s ease infinite'
-            }}
-          ></span>
-        </a>
-
-        <button 
-          id="mobile-menu-toggle"
-          className="md:hidden flex p-2 text-ink"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </header>
-
-      {/* MOBILE MENU */}
-      <div 
-        id="mobile-menu"
-        className={`fixed inset-0 z-30 bg-paper flex flex-col justify-center px-8 transition-transform duration-500 md:hidden ${
-          mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <nav className="flex flex-col gap-8 serif text-4xl font-light">
-          <a href="#work" className="hover:text-rust transition-colors" onClick={() => setMobileMenuOpen(false)}>Work</a>
-          <a href="#about" className="hover:text-rust transition-colors" onClick={() => setMobileMenuOpen(false)}>About</a>
-          <a href={PERSONAL_DETAILS.resume} target="_blank" rel="noopener noreferrer" className="hover:text-rust transition-colors text-rust font-medium" onClick={() => setMobileMenuOpen(false)}>Resume</a>
-          <a href="#contact" className="hover:text-rust transition-colors italic text-rust" onClick={() => setMobileMenuOpen(false)}>Contact</a>
-        </nav>
-        <div className="absolute bottom-10 left-8 right-8 flex justify-between items-center border-t rule pt-6">
-          <div className="mono text-[10px] uppercase tracking-[0.2em] text-muted">Based in Hisar, India</div>
-          <span 
-            className="w-2.5 h-2.5 rounded-full bg-moss"
-            style={{
-              boxShadow: '0 0 0 3px rgba(61,74,42,0.18)',
-              animation: 'pulse 2.4s ease infinite'
-            }}
-          ></span>
-        </div>
       </div>
-
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { box-shadow: 0 0 0 3px rgba(61,74,42,0.18); }
-          50% { box-shadow: 0 0 0 7px rgba(61,74,42,0.04); }
-        }
-      `}</style>
     </>
   );
 }

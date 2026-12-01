@@ -3,36 +3,43 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-const SKILL_TAGS = [
-  "Machine Learning",
-  "Data Analysis",
-  "Deep Learning",
-  "Natural Language Processing",
-  "ETL Pipelines",
-  "Data Visualization",
-  "Statistical Inference",
-  "Predictive Modeling",
-  "Feature Engineering",
-  "Interactive Dashboards"
+const STACK_TAGS = [
+  'Python',
+  'FastAPI',
+  'Neo4j & Cypher',
+  'PyTorch Geometric',
+  'LangGraph',
+  'Qdrant Vector DB',
+  'MONAI 3D U-Net',
+  'Flower & TenSEAL',
+  'PostgreSQL',
+  'Scikit-learn',
+  'Streamlit',
 ];
 
 export default function Marquee() {
   return (
-    <section id="marquee-section" className="border-y rule py-5 overflow-hidden bg-paper-dark">
-      <div className="marquee mono text-xs uppercase tracking-[0.25em] text-ink">
-        <div className="ticker-item">
-          {SKILL_TAGS.map((tag, idx) => (
-            <span key={`ticker-1-${idx}`} className="flex items-center gap-6">
+    <section
+      id="marquee-section"
+      className="border-y hairline py-4 overflow-hidden bg-noir-soft"
+      aria-label="Core technology stack"
+    >
+      <div className="marquee-track mono text-xs tracking-wider text-stone">
+        <div className="flex items-center gap-8">
+          {STACK_TAGS.map((tag, idx) => (
+            <span key={`stack-1-${idx}`} className="flex items-center gap-8">
               <span>{tag}</span>
-              {idx < SKILL_TAGS.length && <span className="ticker-sep"></span>}
+              <span aria-hidden="true" className="text-champagne">
+                ·
+              </span>
             </span>
           ))}
         </div>
-        <div className="ticker-item" aria-hidden="true">
-          {SKILL_TAGS.map((tag, idx) => (
-            <span key={`ticker-2-${idx}`} className="flex items-center gap-6">
+        <div className="flex items-center gap-8" aria-hidden="true">
+          {STACK_TAGS.map((tag, idx) => (
+            <span key={`stack-2-${idx}`} className="flex items-center gap-8">
               <span>{tag}</span>
-              {idx < SKILL_TAGS.length && <span className="ticker-sep"></span>}
+              <span className="text-champagne">·</span>
             </span>
           ))}
         </div>

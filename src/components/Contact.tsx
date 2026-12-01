@@ -4,11 +4,11 @@
  */
 
 import { useState, useEffect } from 'react';
-import { Mail, ArrowRight, Github, Linkedin, Clock, FileText } from 'lucide-react';
+import { Mail, ArrowUpRight, Github, Linkedin, Clock, FileText, Phone } from 'lucide-react';
 import { PERSONAL_DETAILS } from '../data';
 
 export default function Contact() {
-  const [indiaTime, setIndiaTime] = useState("--:--");
+  const [indiaTime, setIndiaTime] = useState('--:--');
 
   useEffect(() => {
     const updateClock = () => {
@@ -17,11 +17,11 @@ export default function Contact() {
           timeZone: 'Asia/Kolkata',
           hour: '2-digit',
           minute: '2-digit',
-          hour12: false
+          hour12: false,
         });
         setIndiaTime(timeStr);
-      } catch (err) {
-        setIndiaTime("--:--");
+      } catch {
+        setIndiaTime('--:--');
       }
     };
     updateClock();
@@ -30,96 +30,104 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="px-6 md:px-10 py-28 md:py-40 relative overflow-hidden bg-ink text-paper border-t border-paper/10 transition-colors duration-300">
-      {/* Background ambient glow blur */}
-      <div className="blob absolute w-[520px] h-[520px] bg-rust top-[30%] left-[30%] -z-10 opacity-[0.05] rounded-full filter blur-[120px]"></div>
+    <section
+      id="contact"
+      className="px-6 md:px-10 py-24 md:py-36 bg-noir-soft border-t hairline"
+    >
+      <div className="max-w-[1400px] mx-auto">
+        <div className="text-xs font-medium text-champagne mb-4">Contact</div>
 
-      <div className="max-w-[1400px] mx-auto relative">
-        <div className="mono text-[11px] uppercase tracking-[0.25em] mb-6 text-paper/40">§ 05 — Contact</div>
-        
-        <h2 className="display text-[11vw] md:text-[8vw] leading-[0.9] text-paper mb-16">
-          <span className="block">Let's solve</span>
-          <span className="block">something <span className="italic-serif text-rust font-normal">together</span>.</span>
+        <h2 className="display text-5xl sm:text-7xl md:text-[5.5rem] text-ivory leading-[0.95] headline-balance max-w-4xl">
+          Let&apos;s build something{' '}
+          <span className="italic-serif text-champagne font-normal">together</span>.
         </h2>
 
-        <div className="mt-14 grid grid-cols-12 gap-6 items-start" id="contact-details-grid">
-          {/* Pitch statement */}
-          <div className="col-span-12 md:col-span-5 mb-10 md:mb-0">
-            <p className="text-lg leading-relaxed text-paper/80 font-light max-w-md">
-              Whether you are optimizing a deep learning model, building automated data cleaning pipelines, or designing an interactive Streamlit analytics platform—let's build it with rigor. I respond to emails within one working day.
+        <div
+          className="mt-14 pt-12 border-t hairline grid grid-cols-12 gap-8 items-start"
+          id="contact-details-grid"
+        >
+          {/* Direct Pitch & Email */}
+          <div className="col-span-12 md:col-span-5">
+            <p className="text-base leading-relaxed text-stone max-w-md">
+              Open to ML Engineering, Agentic AI, and Data Science roles or research
+              collaborations—from Neo4j graph backends and FastAPI services to LangGraph
+              RAG and federated learning workflows.
             </p>
-            <a 
-              href={`mailto:${PERSONAL_DETAILS.email}`} 
-              className="inline-flex items-center gap-3 mt-8 group text-paper hover:text-rust transition-colors duration-300"
+            <a
+              href={`mailto:${PERSONAL_DETAILS.email}`}
               id="contact-mail-link"
+              className="inline-flex items-center gap-3 mt-7 text-xl md:text-2xl serif italic text-ivory hover:text-champagne transition-colors"
             >
-              <span className="serif text-2xl md:text-3xl italic link-underline font-medium">{PERSONAL_DETAILS.email}</span>
-              <ArrowRight size={20} className="transition-transform duration-300 group-hover:translate-x-1" />
+              <Mail size={20} className="text-champagne shrink-0" />
+              <span className="link-underline">{PERSONAL_DETAILS.email}</span>
             </a>
           </div>
 
-          {/* Social Channels / Location */}
-          <div className="col-span-12 sm:col-span-6 md:col-span-3 md:col-start-8 mb-8 sm:mb-0">
-            <div className="mono text-[10px] uppercase tracking-[0.2em] mb-3 text-paper/40">Residence</div>
-            <div className="text-sm leading-relaxed text-paper font-light">
-              Hisar, Haryana<br />
-              India · UTC+5:30
+          {/* Channels & Links */}
+          <div className="col-span-12 sm:col-span-6 md:col-span-4 md:col-start-7">
+            <div className="text-xs font-medium text-ash mb-4">
+              Channels &amp; Profiles
             </div>
-            
-            <div className="mono text-[10px] uppercase tracking-[0.2em] mt-8 mb-3 text-paper/40 font-semibold">Elsewhere</div>
-            <div className="flex flex-col gap-2.5 text-sm font-light">
-              <a 
+            <div className="flex flex-col gap-3 text-sm">
+              <a
                 href={PERSONAL_DETAILS.linkedin}
-                target="_blank" 
+                target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline w-fit text-paper/80 hover:text-rust flex items-center gap-1.5"
+                className="w-fit inline-flex items-center gap-2 text-stone hover:text-champagne transition-colors"
               >
-                <Linkedin size={13} />
-                <span>LinkedIn — /mayankkumariitg</span>
+                <Linkedin size={15} />
+                <span>LinkedIn — /in/mayankkumariitg</span>
+                <ArrowUpRight size={13} className="text-ash" />
               </a>
-              <a 
+
+              <a
                 href={PERSONAL_DETAILS.github}
-                target="_blank" 
+                target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline w-fit text-paper/80 hover:text-rust flex items-center gap-1.5"
+                className="w-fit inline-flex items-center gap-2 text-stone hover:text-champagne transition-colors"
               >
-                <Github size={13} />
+                <Github size={15} />
                 <span>GitHub — /MayankJaint</span>
+                <ArrowUpRight size={13} className="text-ash" />
               </a>
-              <a 
+
+              <a
                 href={PERSONAL_DETAILS.resume}
-                target="_blank" 
+                download="Mayank_Kumar_Resume.pdf"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline w-fit text-rust font-semibold flex items-center gap-1.5 hover:text-paper transition-colors"
+                className="w-fit inline-flex items-center gap-2 text-champagne hover:text-ivory font-medium transition-colors"
               >
-                <FileText size={13} />
+                <FileText size={15} />
                 <span>Download Resume (PDF)</span>
+                <ArrowUpRight size={13} />
               </a>
-              <a 
-                href={`mailto:${PERSONAL_DETAILS.email}`}
-                className="link-underline w-fit text-paper/80 hover:text-rust flex items-center gap-1.5"
+
+              <a
+                href={`tel:${PERSONAL_DETAILS.phone.replace(/[^+\d]/g, '')}`}
+                className="w-fit inline-flex items-center gap-2 text-stone hover:text-champagne transition-colors mono text-xs num"
               >
-                <Mail size={13} />
-                <span>Direct Mail</span>
+                <Phone size={14} />
+                <span>{PERSONAL_DETAILS.phone}</span>
               </a>
             </div>
           </div>
 
-          {/* Local Time clock */}
-          <div className="col-span-12 sm:col-span-6 md:col-span-2 md:col-start-11 flex flex-col items-start sm:items-end text-left sm:text-right">
-            <div className="mono text-[10px] uppercase tracking-[0.2em] mb-3 text-paper/40 flex items-center gap-1">
-              <Clock size={11} className="text-rust" />
-              <span>Hisar Time</span>
+          {/* Location & IST Clock */}
+          <div className="col-span-12 sm:col-span-6 md:col-span-2 md:col-start-11 sm:text-right">
+            <div className="inline-flex items-center gap-1.5 text-xs text-ash mb-2">
+              <Clock size={13} className="text-champagne" />
+              <span>Local Time (IST)</span>
             </div>
-            <div className="serif text-4xl md:text-5xl font-light text-paper num" id="clock-display">
+            <div
+              className="serif text-4xl md:text-5xl font-light text-ivory num"
+              id="clock-display"
+            >
               {indiaTime}
             </div>
-            <div className="mono text-[10px] uppercase tracking-[0.2em] mt-2 text-paper/40">
-              Haryana · IST
-            </div>
+            <div className="text-xs text-ash mt-1.5">{PERSONAL_DETAILS.location}</div>
           </div>
         </div>
-
       </div>
     </section>
   );
